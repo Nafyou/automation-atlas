@@ -27,6 +27,19 @@ SELECT field, COUNT(*) AS tasks, COUNT(price) AS priced FROM tasks GROUP BY fiel
 
 For a fresh Cloudflare account, sign in with Wrangler and run `npm run deploy`. In Workers Builds use the main branch, root directory, build command `npm test` and deploy command `npm run deploy`. This uses a Worker with static assets and a SQLite-backed Durable Object for poll storage. No AI key required. Local votes stay local.
 
+## Run a paired field trial
+
+A vote says someone wants help. A trial asks whether the proposed tool delivers it. Compare two methods on the same workload, time every retry and report **operator time and throughput separately**. Works offline with Node 24 alone, independent of the poll.
+
+```sh
+node trial/report.js trial/towels.json --html > report.html
+node trial/report.js trial/towels.json > report.json
+```
+
+Open `report.html` locally. In the **synthetic** [towel example](trial/towels.json), assisted folding frees five operator minutes across 40 towels but slows the station from 180 to 144 accepted towels/hour. Double picks account for 130 of 180 recovery seconds. That's a reason to test a different pickup method, not to claim labor savings in the field.
+
+[Field protocol and input reference](trial/README.md) · Use any stable catalog ID, including non-robotics tasks. Keep private logs and reports outside the repository.
+
 ## Reading the poll
 
 Within each group a random sample of ten unordered pairs is drawn without replacement and sides are randomized. A task's share is its selections divided by recorded comparisons containing it. Keeping both tasks adds one exposure to each with no winner. Skipped pairs never reach the server. Counts under 30 are marked early as a display convention. Results depend on the opponents sampled. Volunteers can return, so comparisons cannot be interpreted as unique people, prevalence, willingness to pay or national rankings.

@@ -1,0 +1,25 @@
+{
+  "task": "t041",
+  "source": "synthetic",
+  "unit": "towels",
+  "protocol": "Same-size towels, two destinations. Start with a cleared table and stop after verifying each stack. Accept only correctly routed, quarter-folded towels with corners aligned within 2 cm. Include all resets, inspection and manual recovery.",
+  "baseline": "Manual folding",
+  "candidate": "Assisted folding",
+  "pairs": [
+    {
+      "id": "A", "units": 10,
+      "baseline":  { "accepted": 10, "elapsed": 200, "setup": 20, "routine": 180, "interventions": [] },
+      "candidate": { "accepted": 10, "elapsed": 230, "setup": 40, "routine": 50, "interventions": [{"reason": "double pick", "seconds": 30}] }
+    },
+    {
+      "id": "B", "units": 10,
+      "baseline":  { "accepted": 10, "elapsed": 220, "setup": 20, "routine": 180, "interventions": [{"reason": "wrong destination", "seconds": 20}] },
+      "candidate": { "accepted": 10, "elapsed": 240, "setup": 40, "routine": 50, "interventions": [{"reason": "double pick", "seconds": 40}, {"reason": "reset", "seconds": 20}] }
+    },
+    {
+      "id": "C", "units": 20,
+      "baseline":  { "accepted": 20, "elapsed": 380, "setup": 20, "routine": 360, "interventions": [] },
+      "candidate": { "accepted": 20, "elapsed": 530, "setup": 40, "routine": 100, "interventions": [{"reason": "double pick", "seconds": 60}, {"reason": "reset", "seconds": 30}] }
+    }
+  ]
+}
