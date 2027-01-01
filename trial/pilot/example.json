@@ -1,0 +1,12 @@
+{
+  "task": "t041",
+  "unit": "towels",
+  "unitsPerMonth": 7200,
+  "stationHoursPerMonth": 55,
+  "loadedHourlyUSD": 24,
+  "avoidablePercent": 75,
+  "pilotUSD": 350,
+  "setupUSD": 550,
+  "monthlyUSD": 180,
+  "months": 12
+}
